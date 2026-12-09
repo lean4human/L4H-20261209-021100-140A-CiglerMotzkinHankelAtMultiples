@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty path has weight one at height zero. The k = 0 guard makes the predecessor from negative height contribute zero.",
+      "clause": "motzkin-moments",
+      "conclusion": "Induction on r identifies the recursively defined polynomial with the weighted sum of all paths ending at height k.",
+      "definitions": "The polynomial X is the indeterminate t over the integers. Splitting paths by their last step gives contributions from predecessor heights k−1, k and k+1.",
+      "dependencies": "Natural-number recursion and integer univariate polynomials from Mathlib.Algebra.Polynomial.Basic.",
+      "hypotheses": "Paths begin at (0,0) and stay at nonnegative height. Both vertical diagonal steps have weight one and every horizontal step has weight t.",
+      "nonvacuity": "At r = 1 the height-zero moment is X and the height-one moment is 1. The definition provides a genuine nonconstant polynomial family.",
+      "quantifiers": "For every natural path length r and every natural endpoint height k, with r = 0 as the base of the recursion.",
+      "scope_and_credit": "Johann Cigler, arXiv:2204.09910v4, page 1, equation (1.1), with the initial and boundary conditions immediately following it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For s = 0 the empty determinant equals 1. At s = 1 it is precisely the single moment M_(m,k)(t).",
+      "clause": "hankel-determinants",
+      "conclusion": "The determinant is exactly the paper’s shift-m Hankel determinant d_m^(k)(s,t), including its constant-size boundary.",
+      "definitions": "Matrix.of on Fin s × Fin s supplies entries M_(m+i+j),k using zero-based indices and the preceding moment recurrence.",
+      "dependencies": "Mathlib.LinearAlgebra.Matrix.Determinant.Basic, the Fin index type and the previous moment definition.",
+      "hypotheses": "Entries and determinant belong to the commutative ring of integer polynomials in the single indeterminate t.",
+      "nonvacuity": "At column k = 1 and shift m = 2 the size-one determinant is 2X, a nontrivial polynomial.",
+      "quantifiers": "Every natural column index k, every natural shift m, and every natural matrix size s are allowed in the determinant definition.",
+      "scope_and_credit": "Johann Cigler, arXiv:2204.09910v4, page 2, equation (1.4) and the paragraph declaring the empty determinant convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lucas L_0 = 2 and L_1 = t. The Fibonacci values at index zero and one are 1 and L_(k+1) respectively.",
+      "clause": "lucas-and-fibonacci",
+      "conclusion": "Induction identifies every Lean fib k n with the source F_n^(k)(t), including specializations at roots of the denominator in the Binet quotient.",
+      "definitions": "Lucas seeds 2 and X and the second-order recurrence give L_r(t). The generalized Fibonacci recursion uses the polynomial L_(k+1)(t) as its multiplier.",
+      "dependencies": "Mathlib integer polynomial addition, subtraction and multiplication, and structural recursion on the natural index.",
+      "hypotheses": "The source initial data F_(−1) = 0 and F_0 = 1 imply F_1 = L_(k+1). Subsequent terms are calculated by the same recurrence over Z[t].",
+      "nonvacuity": "For k = 1 the first two Fibonacci values are 1 and X²−2. The polynomial recurrence makes the value at each n well defined without dividing by a polynomial.",
+      "quantifiers": "All natural Lucas indices r and all natural Fibonacci indices n for each natural parameter k are covered by the recursions.",
+      "scope_and_credit": "Johann Cigler, arXiv:2204.09910v4, page 4 equation (1.16) and page 6 equations (1.24) and (1.25).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 both sides are one. For k = 1 the first and second residue formulas coincide, while for k ≥ 2 their determinant sizes have different residues.",
+      "clause": "first-equality-1-33",
+      "conclusion": "Both sides agree as integer polynomials in the one indeterminate for every such k and n, with exactly the sign and square in the first displayed equality of Conjecture 1.4.",
+      "definitions": "The matrix size is (k+1)n, the shift is 2, and the exponent uses the natural binomial coefficient choose(k+1,2) multiplied by n. The right side is the square of fib k n in Z[t].",
+      "dependencies": "The preceding moment, determinant, Lucas and Fibonacci definitions and Nat.choose from Mathlib.Data.Nat.Choose.Basic.",
+      "hypotheses": "The source introduces the positive-column range k > 0 on page 5 before (1.23). The determinant convention applies also at n = 0.",
+      "nonvacuity": "For k = 1 and n = 1 the target is the genuine size-two polynomial identity with sign minus and square (t²−2)². The universal statement has no assumptions on the value of t.",
+      "quantifiers": "Every integer k ≥ 1 and every integer n ≥ 0 in the source first equality corresponds to natural k and n with 0 < k in Lean.",
+      "scope_and_credit": "Johann Cigler’s Conjecture 1.4, arXiv:2204.09910v4 p. 8, (1.33) first equality. The p. 6 restatement of Cigler–Krattenthaler (2011), Theorems 1 and 2, implies it by Desnanot–Jacobi. Shane Chern and Wenle Shi, arXiv:2608.27208v1, Theorem 1.3 equation (1.7), r = 0, and Theorem 1.4 with proof §5.4.1, give a direct written proof of the full identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5005ce70bbd1981fcd165a1acd198613aabc79da5e9ec6c4f886d52c1fe18ddd",
+  "repository": "lean4human/L4H-20261209-021100-140A-CiglerMotzkinHankelAtMultiples",
+  "reviewer_operation": "site-review-IvopbdsfLFSCUDqkSEnl35MO66NBfvwZtACny_6ReEU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper’s first equality of (1.33) is reproduced with all parameters, signs, shift, size, and boundary conventions. Both original publication languages preserve the same definitions and mathematical claim. The production request, both frozen target copies, and the candidate Target.lean agree byte for byte. The statement is the first equality only, and the other residue cases are separate propositions except for the consistent k=1 overlap. The original designation and author are verified in v4 and v2. The later Chern–Shi theorem covers the full range with b=0, c=t and m=2, r=0, after matching the two Fibonacci normalizations. The earlier shift-zero and shift-one evaluations restated by Cigler also imply the equation by condensation for n>0. The related fixed Lean generating-series results do not furnish a checked complete proof of this equality.",
+  "source_digest": "0a98e9e7b9c74ff6abbf83d2ce0e77bb50f4884dc0db2fb0b6bf11b9b83b22c8",
+  "target_id": "proposition"
+}
