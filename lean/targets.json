@@ -24,6 +24,30 @@
           "value": "对每个能被 k+1 整除的行列式阶数，该式将加权路径计数的偏移 Hankel 行列式写成一个由二阶递推确定的多项式的带符号平方。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty determinant and F_0^(k) both equal one. Height zero excludes the negative predecessor. The k=1 overlap of residue formulas has the same sign.",
+        "correspondence": {
+          "conclusion": "The sign (−1)^((k+1 choose 2)n) times the size-(k+1)n, shift-two determinant equals the square of the generalized Fibonacci polynomial F_n^(k)(t).",
+          "correspondence": "The last-step recurrence and its guard implement the exact weighted path sum, the Fin matrix uses the original zero-based entries, and induction on the two recurrences gives the original polynomials. The displayed equality corresponds term for term.",
+          "definitions": "Equations (1.1), (1.4), (1.16) and (1.24) fix the path moments, determinants and two polynomial recurrences, with the initial data stated immediately after each recurrence.",
+          "hypotheses": "Positive column index k from p. 5 and nonnegative integer n. The polynomial t is an indeterminate over Z and every horizontal step has the same weight.",
+          "reviewer": "site-review-IvopbdsfLFSCUDqkSEnl35MO66NBfvwZtACny_6ReEU",
+          "scope": "The first residue class only. Its overlap with the second equality at k=1 is consistent. The classes k−1 and k, the remaining zero classes, other generating-function assertions and boundary-weighted variants are distinct scopes.",
+          "source_statement": "Johann Cigler, arXiv:2204.09910v4, §1, p. 8 Conjecture 1.4, first equality in (1.33). The identical first equality is present in v2 Conjecture 1.4, (33)."
+        },
+        "dependencies": "Cigler v4 pp. 1–2, 4–6, 8. Mathlib polynomial arithmetic, Nat.choose and Matrix.det. Written proof sources are Cigler–Krattenthaler 2011 and Chern–Shi arXiv:2608.27208v1.",
+        "domains": "Natural path lengths, heights, shifts and sizes, positive columns, and univariate polynomials over the integers.",
+        "evidence": {
+          "audit_sha256": "6a3fe8de3ae6f3b6c814ba438dc9d94d6d021ddb4dac457462b0a6b46a8b236f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5005ce70bbd1981fcd165a1acd198613aabc79da5e9ec6c4f886d52c1fe18ddd"
+        },
+        "nonvacuity": "Every k ≥ 1 and n ≥ 0 is admitted, including nonempty determinants and arbitrary coefficient specializations.",
+        "preparer": "site-publication-3d3591c919da3822b10bad4c2750778dc4a8ff4d",
+        "reviewer": "site-review-IvopbdsfLFSCUDqkSEnl35MO66NBfvwZtACny_6ReEU",
+        "source_sha256": "0a98e9e7b9c74ff6abbf83d2ce0e77bb50f4884dc0db2fb0b6bf11b9b83b22c8",
+        "target_digest": "719b08884ce243a6e4d999182c9e3a30ad3d0529e9fdeffc2bf7c0581302cb24"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "3d3591c919da3822b10bad4c2750778dc4a8ff4d",
         "sha256": "0a98e9e7b9c74ff6abbf83d2ce0e77bb50f4884dc0db2fb0b6bf11b9b83b22c8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "719b08884ce243a6e4d999182c9e3a30ad3d0529e9fdeffc2bf7c0581302cb24"
     }
   }
