@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The indeterminate is $t$. For $r,k\\ge0$, $M_{r,k}(t)$ is the sum of weights of Motzkin paths from $(0,0)$ to $(r,k)$ that stay at nonnegative height. Up-steps $(1,1)$ and down-steps $(1,-1)$ have weight $1$ and horizontal steps $(1,0)$ have weight $t$ at every height. A path's weight is the product of its step weights. In the last-step recurrence the boundary values are $M_{r,k}(t)=0$ for $k<0$ and $M_{0,k}(t)=[k=0]$.",
+      "id": "motzkin-moments",
+      "lean_fragment": "/-- Weights of Motzkin paths of length `r` ending at height `k`, by (1.1).\nThe incoming up-step contributes zero at height zero. -/\nnoncomputable def CiglerConjecture14.motzkin : ℕ → ℕ → ℤ[X]\n  | 0, k => if k = 0 then 1 else 0\n  | r + 1, k =>\n      (if k = 0 then 0 else CiglerConjecture14.motzkin r (k - 1)) +\n        X * CiglerConjecture14.motzkin r k + CiglerConjecture14.motzkin r (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integers $m,s\\ge0$, define the shift-$m$, size-$s$ determinant of column $k$ by\n\n$$\nd_m^{(k)}(s,t)=\\det\\bigl(M_{m+i+j,k}(t)\\bigr)_{0\\le i,j<s},\n\\qquad d_m^{(k)}(0,t)=1.\n$$",
+      "id": "hankel-determinants",
+      "lean_fragment": "/-- The size-`s` Hankel determinant in (1.4) for column `k` and shift `m`.\nThe determinant at size zero is the empty determinant. -/\nnoncomputable def CiglerConjecture14.hankel (k m s : ℕ) : ℤ[X] :=\n  (Matrix.of fun i j : Fin s => CiglerConjecture14.motzkin (m + i.val + j.val) k).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the Lucas and generalized Fibonacci polynomials by\n\n$$\n\\begin{aligned}\nL_0(t)&=2,\\qquad L_1(t)=t,\\qquad L_{r+2}(t)=tL_{r+1}(t)-L_r(t) &&(r\\ge0),\\\\\nF_{-1}^{(k)}(t)&=0,\\qquad F_0^{(k)}(t)=1,\\qquad\nF_{j+1}^{(k)}(t)=L_{k+1}(t)F_j^{(k)}(t)-F_{j-1}^{(k)}(t) &&(j\\ge0).\n\\end{aligned}\n$$",
+      "id": "lucas-and-fibonacci",
+      "lean_fragment": "/-- The Lucas polynomials in (1.16), with initial values 2 and X. -/\nnoncomputable def CiglerConjecture14.lucas : ℕ → ℤ[X]\n  | 0 => 2\n  | 1 => X\n  | r + 2 => X * CiglerConjecture14.lucas (r + 1) - CiglerConjecture14.lucas r\n\n/-- The generalized Fibonacci polynomials in (1.24), indexed from zero.\nThe value at one follows from the paper's initial value 0 at index -1. -/\nnoncomputable def CiglerConjecture14.fib (k : ℕ) : ℕ → ℤ[X]\n  | 0 => 1\n  | 1 => CiglerConjecture14.lucas (k + 1)\n  | n + 2 =>\n      CiglerConjecture14.lucas (k + 1) * CiglerConjecture14.fib k (n + 1) -\n        CiglerConjecture14.fib k n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $k\\ge1$ and $n\\ge0$ be integers. Prove the polynomial identity in $\\mathbb Z[t]$.\n\n$$\n(-1)^{\\binom{k+1}{2}n}\\,d_2^{(k)}((k+1)n,t)\n=\\bigl(F_n^{(k)}(t)\\bigr)^2.\n$$",
+      "id": "first-equality-1-33",
+      "lean_fragment": "/-- Cigler, arXiv:2204.09910v4, Conjecture 1.4, first equality in (1.33). -/\ndef wishpool_target_prop : Prop :=\n  ∀ k n : ℕ, 0 < k →\n    (-1 : ℤ[X]) ^ ((k + 1).choose 2 * n) * CiglerConjecture14.hankel k 2 ((k + 1) * n) =\n      CiglerConjecture14.fib k n ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3d3591c919da3822b10bad4c2750778dc4a8ff4d",
+  "reading": {
+    "en": {
+      "contribution": "For every positive column k and determinant size divisible by k+1, the first equality of Conjecture 1.4 gives the exact signed square of the generalized Fibonacci polynomial.",
+      "credit": "Johann Cigler posed this equality in Conjecture 1.4 (arXiv:2204.09910v4, p. 8, equation (1.33)). The shift-zero and shift-one evaluations of Johann Cigler and Christian Krattenthaler (Advances in Applied Mathematics 46 (2011), Theorems 1 and 2) are restated on p. 6 and imply it by Dodgson condensation. Shane Chern and Wenle Shi provide a direct written proof in Hankel determinants of Catalan-like sequences, arXiv:2608.27208v1 (27 August 2026), Theorem 1.3, equation (1.7), r = 0, and §5.4.1 (the m = 2 specialization of Theorem 1.4). Their uniform-weight moments Cat^(0,c) satisfy the same recurrence, and their Fibonacci quotient F_((k+1)(n+1))(c)/F_(k+1)(c) is Cigler’s F_n^(k)(c) by the Fibonacci/Lucas recurrence. The fixed TrureTuring results for Conjectures 1.3 and 2.1 supply generating-function formulas. A complete Lean proof of this residue evaluation remains to be established.",
+      "motivation": "A residue-class evaluation for the second shift reveals the signed-square structure of the Hankel determinants of Motzkin path weights.",
+      "statement": "Let $k\\ge1$ and $n\\ge0$ be integers. Prove the polynomial identity in $\\mathbb Z[t]$.\n\n$$\n(-1)^{\\binom{k+1}{2}n}\\,d_2^{(k)}((k+1)n,t)\n=\\bigl(F_n^{(k)}(t)\\bigr)^2.\n$$",
+      "title": "Cigler’s Conjecture 1.4 on Motzkin Hankel determinants at multiples of k+1"
+    },
+    "zh": {
+      "contribution": "对任意正列指标 k 及阶数为 k+1 的倍数的行列式，猜想 1.4 的第一条等式给出广义 Fibonacci 多项式平方的精确带符号求值。",
+      "credit": "Johann Cigler 在 arXiv:2204.09910v4 第 8 页猜想 1.4 的式 (1.33) 提出该等式。Johann Cigler 与 Christian Krattenthaler（Advances in Applied Mathematics 46 (2011)，定理 1、2）的求值在原文第 6 页重述，经 Dodgson 凝聚可推出该式。Shane Chern 与 Wenle Shi 的论文 Hankel determinants of Catalan-like sequences（arXiv:2608.27208v1，2026 年 8 月 27 日）定理 1.3 式 (1.7) 的 r = 0 情形及第 5.4.1 节（定理 1.4 取 m = 2）直接给出完整书面证明。其同权重矩由相同递推定义，Fibonacci 商经 Fibonacci 与 Lucas 递推即为 Cigler 的广义 Fibonacci 多项式。固定 TrureTuring 的猜想 1.3、2.1 结果给出生成函数公式；本等式的完整 Lean 证明仍待建立。",
+      "motivation": "偏移量为 2 的行列式在特定同余类上具有带符号的平方结构，将 Motzkin 路径权重与广义 Fibonacci 多项式联系起来。",
+      "statement": "设 $k\\ge1$、$n\\ge0$ 为整数。证明下列等式在 $\\mathbb Z[t]$ 中成立。\n\n$$\n(-1)^{\\binom{k+1}{2}n}\\,d_2^{(k)}((k+1)n,t)\n=\\bigl(F_n^{(k)}(t)\\bigr)^2.\n$$",
+      "title": "Cigler 猜想 1.4 中阶数为 k+1 的倍数的 Motzkin Hankel 行列式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-021100-140A-CiglerMotzkinHankelAtMultiples",
+  "review_scope": {
+    "boundary_cases": "The empty determinant and F_0^(k) both equal one. Height zero excludes the negative predecessor. The k=1 overlap of residue formulas has the same sign.",
+    "correspondence": {
+      "conclusion": "The sign (−1)^((k+1 choose 2)n) times the size-(k+1)n, shift-two determinant equals the square of the generalized Fibonacci polynomial F_n^(k)(t).",
+      "correspondence": "The last-step recurrence and its guard implement the exact weighted path sum, the Fin matrix uses the original zero-based entries, and induction on the two recurrences gives the original polynomials. The displayed equality corresponds term for term.",
+      "definitions": "Equations (1.1), (1.4), (1.16) and (1.24) fix the path moments, determinants and two polynomial recurrences, with the initial data stated immediately after each recurrence.",
+      "hypotheses": "Positive column index k from p. 5 and nonnegative integer n. The polynomial t is an indeterminate over Z and every horizontal step has the same weight.",
+      "reviewer": "site-review-IvopbdsfLFSCUDqkSEnl35MO66NBfvwZtACny_6ReEU",
+      "scope": "The first residue class only. Its overlap with the second equality at k=1 is consistent. The classes k−1 and k, the remaining zero classes, other generating-function assertions and boundary-weighted variants are distinct scopes.",
+      "source_statement": "Johann Cigler, arXiv:2204.09910v4, §1, p. 8 Conjecture 1.4, first equality in (1.33). The identical first equality is present in v2 Conjecture 1.4, (33)."
+    },
+    "dependencies": "Cigler v4 pp. 1–2, 4–6, 8. Mathlib polynomial arithmetic, Nat.choose and Matrix.det. Written proof sources are Cigler–Krattenthaler 2011 and Chern–Shi arXiv:2608.27208v1.",
+    "domains": "Natural path lengths, heights, shifts and sizes, positive columns, and univariate polynomials over the integers.",
+    "nonvacuity": "Every k ≥ 1 and n ≥ 0 is admitted, including nonempty determinants and arbitrary coefficient specializations.",
+    "preparer": "site-publication-3d3591c919da3822b10bad4c2750778dc4a8ff4d",
+    "reviewer": "site-review-IvopbdsfLFSCUDqkSEnl35MO66NBfvwZtACny_6ReEU",
+    "source_sha256": "0a98e9e7b9c74ff6abbf83d2ce0e77bb50f4884dc0db2fb0b6bf11b9b83b22c8",
+    "target_digest": "719b08884ce243a6e4d999182c9e3a30ad3d0529e9fdeffc2bf7c0581302cb24"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johann Cigler"
+    ],
+    "locator": "§1, printed and PDF p. 8, Conjecture 1.4, first equality of (1.33). The positive-column range is introduced on p. 5.",
+    "path": "README.md",
+    "prior_credit": "Cigler and Krattenthaler’s 2011 Theorems 1 and 2 give the shift-zero and shift-one evaluations restated on p. 6 of Cigler’s v4. Write N = (k+1)n and e = (−1)^(binom(k+1,2)n). When n > 0, Dodgson condensation gives d₀(N)d₂(N) − d₁(N)² = d₀(N+1)d₂(N−1) in column k. The cited evaluations give d₀(N+1) = 0 since k ≥ 1, d₀(N) = e, and d₁(N) = e Fₙ⁽ᵏ⁾(t). Using e² = 1 yields the first equality of (1.33). At n = 0 both sides equal 1.",
+    "revision": "3d3591c919da3822b10bad4c2750778dc4a8ff4d",
+    "sha256": "0a98e9e7b9c74ff6abbf83d2ce0e77bb50f4884dc0db2fb0b6bf11b9b83b22c8"
+  },
+  "source_digest": "0a98e9e7b9c74ff6abbf83d2ce0e77bb50f4884dc0db2fb0b6bf11b9b83b22c8",
+  "sources": {
+    "README.md": {
+      "sha256": "0a98e9e7b9c74ff6abbf83d2ce0e77bb50f4884dc0db2fb0b6bf11b9b83b22c8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen Polynomial\n\n/-- Weights of Motzkin paths of length `r` ending at height `k`, by (1.1).\nThe incoming up-step contributes zero at height zero. -/\nnoncomputable def CiglerConjecture14.motzkin : ℕ → ℕ → ℤ[X]\n  | 0, k => if k = 0 then 1 else 0\n  | r + 1, k =>\n      (if k = 0 then 0 else CiglerConjecture14.motzkin r (k - 1)) +\n        X * CiglerConjecture14.motzkin r k + CiglerConjecture14.motzkin r (k + 1)\n\n/-- The size-`s` Hankel determinant in (1.4) for column `k` and shift `m`.\nThe determinant at size zero is the empty determinant. -/\nnoncomputable def CiglerConjecture14.hankel (k m s : ℕ) : ℤ[X] :=\n  (Matrix.of fun i j : Fin s => CiglerConjecture14.motzkin (m + i.val + j.val) k).det\n\n/-- The Lucas polynomials in (1.16), with initial values 2 and X. -/\nnoncomputable def CiglerConjecture14.lucas : ℕ → ℤ[X]\n  | 0 => 2\n  | 1 => X\n  | r + 2 => X * CiglerConjecture14.lucas (r + 1) - CiglerConjecture14.lucas r\n\n/-- The generalized Fibonacci polynomials in (1.24), indexed from zero.\nThe value at one follows from the paper's initial value 0 at index -1. -/\nnoncomputable def CiglerConjecture14.fib (k : ℕ) : ℕ → ℤ[X]\n  | 0 => 1\n  | 1 => CiglerConjecture14.lucas (k + 1)\n  | n + 2 =>\n      CiglerConjecture14.lucas (k + 1) * CiglerConjecture14.fib k (n + 1) -\n        CiglerConjecture14.fib k n\n\n/-- Cigler, arXiv:2204.09910v4, Conjecture 1.4, first equality in (1.33). -/\ndef wishpool_target_prop : Prop :=\n  ∀ k n : ℕ, 0 < k →\n    (-1 : ℤ[X]) ^ ((k + 1).choose 2 * n) * CiglerConjecture14.hankel k 2 ((k + 1) * n) =\n      CiglerConjecture14.fib k n ^ 2\n",
+    "state": "preparing",
+    "target_digest": "719b08884ce243a6e4d999182c9e3a30ad3d0529e9fdeffc2bf7c0581302cb24"
+  },
+  "target_id": "proposition"
+}
